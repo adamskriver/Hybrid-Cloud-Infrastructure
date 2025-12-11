@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Node exporter on bwmonitor (this host)
+  - job_name: 'node-bwmonitor'
+    static_configs:
+      - targets: ['192.168.2.15:9100']
+
+  # Proxmox host (once you install node_exporter there)
+  - job_name: 'node-proxmox'
+    static_configs:
+      - targets: ['192.168.2.45:9100']
+
+  # BLACKWOOD - Windows exporter
+  - job_name: 'windows-blackwood'
+    static_configs:
+      - targets: ['192.168.2.5:9182']
+        labels:
+          instance: 'blackwood'
+          service: 'windows'
+
+  # WHITEWOOD - Windows exporter (media server)
+  - job_name: 'windows-whitewood'
+    static_configs:
+      - targets: ['192.168.2.50:9182']
+        labels:
+          instance: 'whitewood'
+          service: 'windows'
+
+  # Node exporter on proxy-sea1 via VPN tunnel
+  - job_name: 'node-proxy-sea1'
+    static_configs:
+      - targets: ['10.10.0.5:9100']
+        labels:
+          instance: 'proxy-sea1'
+          service: 'nginx'

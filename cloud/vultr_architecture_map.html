@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vultr Architecture Map</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #f7f7fa;
+    }
+    #container {
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+      background: #f7f7fa;
+    }
+    .block {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      fill: #fff;
+      stroke: #333;
+      stroke-width: 2;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+    }
+    .block-label {
+      font-size: 15px;
+      font-weight: bold;
+      fill: #222;
+      pointer-events: none;
+    }
+    .arrow {
+      stroke: #888;
+      stroke-width: 2;
+      marker-end: url(#arrowhead);
+      fill: none;
+    }
+    .sub-label {
+      font-size: 12px;
+      fill: #444;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <svg id="arch-svg" width="2000" height="1200">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+        </marker>
+      </defs>
+      <!-- Vultr Server -->
+  <rect x="80" y="100" width="300" height="80" rx="18" class="block" fill="#4F8EF7" />
+  <text x="90" y="145" text-anchor="start" class="block-label">Vultr Server (45.76.241.232)</text>
+  <text x="90" y="165" text-anchor="start" class="sub-label">Nginx Reverse Proxy, WireGuard Client</text>
+  <!-- Arrow: Internet to Vultr -->
+  <line x1="150" y1="40" x2="150" y2="100" class="arrow" />
+  <text x="150" y="30" text-anchor="middle" class="sub-label">Internet / DNS</text>
+  <!-- Arrow: Vultr to Home (WireGuard) -->
+  <line x1="150" y1="180" x2="150" y2="320" class="arrow" />
+  <text x="160" y="250" class="sub-label">WireGuard Tunnel</text>
+  <!-- Home Gateway (UniFi Express) -->
+  <rect x="80" y="320" width="300" height="80" rx="18" class="block" fill="#F7B84B" />
+  <text x="90" y="365" text-anchor="start" class="block-label">UniFi Express (Home)</text>
+  <text x="90" y="385" text-anchor="start" class="sub-label">WireGuard Server, Forwards to LAN</text>
+  <!-- Arrow: Home Gateway to Open WebUI -->
+  <line x1="150" y1="400" x2="150" y2="520" class="arrow" />
+  <!-- Open WebUI Server -->
+  <rect x="80" y="520" width="300" height="80" rx="18" class="block" fill="#5AC18E" />
+  <text x="90" y="565" text-anchor="start" class="block-label">Open WebUI Server</text>
+  <text x="90" y="585" text-anchor="start" class="sub-label">192.168.2.60:8080 (Ubuntu VM)</text>
+  <!-- Emby Server (example) -->
+  <rect x="420" y="520" width="300" height="80" rx="18" class="block" fill="#E96A6A" />
+  <text x="430" y="565" text-anchor="start" class="block-label">Emby Server</text>
+  <text x="430" y="585" text-anchor="start" class="sub-label">192.168.2.50:8096</text>
+  <!-- Arrow: Home Gateway to Emby -->
+  <line x1="350" y1="400" x2="570" y2="520" class="arrow" />
+      <!-- Add more blocks/arrows as needed -->
+    </svg>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@9.4.0/dist/panzoom.min.js"></script>
+  <script>
+    const svg = document.getElementById('arch-svg');
+    const panzoom = Panzoom(svg, {
+      maxScale: 4,
+      minScale: 0.3,
+      contain: 'outside',
+      smoothScroll: false
+    });
+    // Enable mouse wheel zoom
+    svg.parentElement.addEventListener('wheel', panzoom.zoomWithWheel);
+    // Enable touch gestures (pinch, pan)
+    // Panzoom handles this automatically
+  </script>
+</body>
+</html>

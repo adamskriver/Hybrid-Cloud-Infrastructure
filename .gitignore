@@ -1,0 +1,40 @@
+# Secrets & Credentials
+_secrets/
+*.env
+!*.env.example
+.env.local
+
+# SSH Keys
+*.pem
+*.key
+proxmox-access*
+
+# Archives & Deprecated
+_archive/
+BLACKWOOD/
+homelab31/
+immich migration/
+
+# Large Binary Files
+*.iso
+immich migration/exiftool-13.35_64/
+
+# Python & IDE
+__pycache__/
+.venv/
+.vscode/
+*.pyc
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+_archive/**/*.ipynb
+
+# Nested Git repos
+**/.git/
+LINKEDIN_POST.md
